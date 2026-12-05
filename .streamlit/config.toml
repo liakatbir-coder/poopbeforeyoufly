@@ -1,0 +1,54 @@
+# Design language: minimal black and white.
+# Black type on white, one mid-grey for secondary text, pale-grey surfaces, heavy tight
+# headings, black rounded buttons. Every palette colour is mapped to black or grey; red is
+# kept for error messages only. Fonts come from the visitor's own system (no font CDN), so
+# the page makes no third-party requests.
+[theme]
+base = "light"
+primaryColor = "#000000"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F4F4F4"
+textColor = "#000000"
+linkColor = "#000000"
+linkUnderline = true
+borderColor = "#E6E6E6"
+showWidgetBorder = false
+baseRadius = "12px"
+buttonRadius = "16px"
+
+font = "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+baseFontSize = 16
+baseFontWeight = 400
+headingFontSizes = ["44px", "28px", "24px", "18px", "16px", "14px"]
+headingFontWeights = [800, 800, 700, 600, 600, 600]
+metricValueFontSize = "2.25rem"
+metricValueFontWeight = 800
+codeBackgroundColor = "#F4F4F4"
+codeTextColor = "#000000"
+
+dataframeBorderColor = "#EBEBEB"
+dataframeHeaderBackgroundColor = "#F4F4F4"
+
+# Monochrome palette (badges, :gray[] text, info/success/warning boxes)
+grayColor = "#676A70"
+grayBackgroundColor = "#F4F4F4"
+grayTextColor = "#676A70"
+blueColor = "#000000"
+blueBackgroundColor = "#F4F4F4"
+blueTextColor = "#000000"
+greenColor = "#000000"
+greenBackgroundColor = "#F4F4F4"
+greenTextColor = "#000000"
+violetColor = "#000000"
+violetBackgroundColor = "#F4F4F4"
+violetTextColor = "#000000"
+yellowColor = "#000000"
+yellowBackgroundColor = "#F4F4F4"
+yellowTextColor = "#000000"
+orangeColor = "#000000"
+orangeBackgroundColor = "#F4F4F4"
+orangeTextColor = "#000000"
+redColor = "#C8102E"
+
+[browser]
+gatherUsageStats = false

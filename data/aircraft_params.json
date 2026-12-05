@@ -1,0 +1,2075 @@
+{
+ "_meta": {
+  "generated": "2026-12-05",
+  "openap_version": "2.5.0",
+  "method": "cruise at WRAP default altitude/Mach (props if no WRAP); marginal rate = central difference of OpenAP FuelFlow.enroute over mass (+/-0.5 %), level flight",
+  "licence_note": "Derived from OpenAP (TU Delft), https://github.com/TUDelft-CNS-ATM/openap"
+ },
+ "types": {
+  "a19n": {
+   "code": "A19N",
+   "name": "Airbus A319neo",
+   "body": "narrow",
+   "oew_kg": 42600.0,
+   "mtow_kg": 75500.0,
+   "seats_low": 120,
+   "seats_high": 150,
+   "range_km": 7000.0,
+   "engine": "PW1124G1-JM",
+   "cruise_alt_m": 10920.0,
+   "cruise_mach": 0.78,
+   "cruise_tas_kmh": 829.5,
+   "cruise_source": "WRAP",
+   "drag_polar_synonym": true,
+   "mass_grid_kg": [
+    48600.0,
+    53980.0,
+    59360.0,
+    64740.0,
+    70120.0,
+    75500.0
+   ],
+   "marginal_rate_per_h": [
+    0.013332,
+    0.014814,
+    0.016275,
+    0.017706,
+    0.0191,
+    0.020447
+   ],
+   "average_rate_per_h": [
+    0.025868,
+    0.024693,
+    0.023864,
+    0.023293,
+    0.022918,
+    0.022694
+   ],
+   "lift_to_drag": [
+    17.2,
+    18.02,
+    18.65,
+    19.11,
+    19.41,
+    19.59
+   ],
+   "tsfc_mg_per_Ns": [
+    12.61,
+    12.61,
+    12.61,
+    12.61,
+    12.6,
+    12.6
+   ],
+   "t0_h": 0.2079,
+   "v_eff_kmh": 829.5,
+   "time_source": "class median (no WRAP model)"
+  },
+  "a20n": {
+   "code": "A20N",
+   "name": "Airbus A320neo",
+   "body": "narrow",
+   "oew_kg": 44300.0,
+   "mtow_kg": 79000.0,
+   "seats_low": 150,
+   "seats_high": 180,
+   "range_km": 6300.0,
+   "engine": "PW1127G-JM",
+   "cruise_alt_m": 10920.0,
+   "cruise_mach": 0.78,
+   "cruise_tas_kmh": 829.5,
+   "cruise_source": "WRAP",
+   "drag_polar_synonym": false,
+   "mass_grid_kg": [
+    51800.0,
+    57240.0,
+    62680.0,
+    68120.0,
+    73560.0,
+    79000.0
+   ],
+   "marginal_rate_per_h": [
+    0.014295,
+    0.015834,
+    0.017353,
+    0.018845,
+    0.020301,
+    0.021714
+   ],
+   "average_rate_per_h": [
+    0.025342,
+    0.024365,
+    0.023691,
+    0.023244,
+    0.022973,
+    0.022838
+   ],
+   "lift_to_drag": [
+    17.72,
+    18.43,
+    18.95,
+    19.32,
+    19.54,
+    19.65
+   ],
+   "tsfc_mg_per_Ns": [
+    12.72,
+    12.72,
+    12.72,
+    12.72,
+    12.72,
+    12.71
+   ],
+   "t0_h": 0.2079,
+   "v_eff_kmh": 829.5,
+   "time_source": "class median (no WRAP model)"
+  },
+  "a21n": {
+   "code": "A21N",
+   "name": "Airbus A321neo",
+   "body": "narrow",
+   "oew_kg": 50000.0,
+   "mtow_kg": 97000.0,
+   "seats_low": 180,
+   "seats_high": 220,
+   "range_km": 7400.0,
+   "engine": "PW1133G-JM",
+   "cruise_alt_m": 10920.0,
+   "cruise_mach": 0.78,
+   "cruise_tas_kmh": 829.5,
+   "cruise_source": "WRAP",
+   "drag_polar_synonym": true,
+   "mass_grid_kg": [
+    59000.0,
+    66600.0,
+    74200.0,
+    81800.0,
+    89400.0,
+    97000.0
+   ],
+   "marginal_rate_per_h": [
+    0.016348,
+    0.018591,
+    0.020793,
+    0.022936,
+    0.025005,
+    0.026982
+   ],
+   "average_rate_per_h": [
+    0.025508,
+    0.024591,
+    0.02409,
+    0.023883,
+    0.023892,
+    0.024057
+   ],
+   "lift_to_drag": [
+    18.42,
+    19.09,
+    19.49,
+    19.66,
+    19.65,
+    19.51
+   ],
+   "tsfc_mg_per_Ns": [
+    13.31,
+    13.3,
+    13.3,
+    13.3,
+    13.3,
+    13.29
+   ],
+   "t0_h": 0.2079,
+   "v_eff_kmh": 829.5,
+   "time_source": "class median (no WRAP model)"
+  },
+  "a318": {
+   "code": "A318",
+   "name": "Airbus A318",
+   "body": "narrow",
+   "oew_kg": 39500.0,
+   "mtow_kg": 68000.0,
+   "seats_low": 107,
+   "seats_high": 117,
+   "range_km": 2800.0,
+   "engine": "CFM56-5B9",
+   "cruise_alt_m": 11540.0,
+   "cruise_mach": 0.77,
+   "cruise_tas_kmh": 817.9,
+   "cruise_source": "WRAP",
+   "drag_polar_synonym": true,
+   "mass_grid_kg": [
+    44850.0,
+    49480.0,
+    54110.0,
+    58740.0,
+    63370.0,
+    68000.0
+   ],
+   "marginal_rate_per_h": [
+    0.020897,
+    0.023254,
+    0.025628,
+    0.028003,
+    0.03036,
+    0.032675
+   ],
+   "average_rate_per_h": [
+    0.036745,
+    0.035372,
+    0.034437,
+    0.033836,
+    0.033496,
+    0.033362
+   ],
+   "lift_to_drag": [
+    15.56,
+    16.28,
+    16.84,
+    17.26,
+    17.56,
+    17.76
+   ],
+   "tsfc_mg_per_Ns": [
+    16.2,
+    16.31,
+    16.42,
+    16.54,
+    16.67,
+    16.79
+   ],
+   "t0_h": 0.2079,
+   "v_eff_kmh": 817.9,
+   "time_source": "class median (no WRAP model)"
+  },
+  "a319": {
+   "code": "A319",
+   "name": "Airbus A319",
+   "body": "narrow",
+   "oew_kg": 40800.0,
+   "mtow_kg": 75500.0,
+   "seats_low": 110,
+   "seats_high": 140,
+   "range_km": 3300.0,
+   "engine": "V2524-A5",
+   "cruise_alt_m": 11540.0,
+   "cruise_mach": 0.77,
+   "cruise_tas_kmh": 817.9,
+   "cruise_source": "WRAP",
+   "drag_polar_synonym": false,
+   "mass_grid_kg": [
+    46300.0,
+    52140.0,
+    57980.0,
+    63820.0,
+    69660.0,
+    75500.0
+   ],
+   "marginal_rate_per_h": [
+    0.023462,
+    0.02664,
+    0.029812,
+    0.032938,
+    0.03597,
+    0.038844
+   ],
+   "average_rate_per_h": [
+    0.041061,
+    0.039268,
+    0.038156,
+    0.037536,
+    0.037278,
+    0.037289
+   ],
+   "lift_to_drag": [
+    15.71,
+    16.54,
+    17.14,
+    17.54,
+    17.79,
+    17.89
+   ],
+   "tsfc_mg_per_Ns": [
+    18.27,
+    18.39,
+    18.52,
+    18.65,
+    18.78,
+    18.9
+   ],
+   "t0_h": 0.1989,
+   "v_eff_kmh": 817.9,
+   "time_source": "WRAP profiles"
+  },
+  "a320": {
+   "code": "A320",
+   "name": "Airbus A320",
+   "body": "narrow",
+   "oew_kg": 42600.0,
+   "mtow_kg": 78000.0,
+   "seats_low": 140,
+   "seats_high": 170,
+   "range_km": 5000.0,
+   "engine": "CFM56-5B4",
+   "cruise_alt_m": 10920.0,
+   "cruise_mach": 0.78,
+   "cruise_tas_kmh": 829.5,
+   "cruise_source": "WRAP",
+   "drag_polar_synonym": false,
+   "mass_grid_kg": [
+    49600.0,
+    55280.0,
+    60960.0,
+    66640.0,
+    72320.0,
+    78000.0
+   ],
+   "marginal_rate_per_h": [
+    0.022616,
+    0.025099,
+    0.027502,
+    0.029807,
+    0.031997,
+    0.034054
+   ],
+   "average_rate_per_h": [
+    0.045547,
+    0.043319,
+    0.041734,
+    0.04062,
+    0.039857,
+    0.039361
+   ],
+   "lift_to_drag": [
+    16.54,
+    17.35,
+    17.95,
+    18.39,
+    18.67,
+    18.82
+   ],
+   "tsfc_mg_per_Ns": [
+    21.34,
+    21.28,
+    21.22,
+    21.15,
+    21.08,
+    20.99
+   ],
+   "t0_h": 0.2079,
+   "v_eff_kmh": 829.7,
+   "time_source": "WRAP profiles"
+  },
+  "a321": {
+   "code": "A321",
+   "name": "Airbus A321",
+   "body": "narrow",
+   "oew_kg": 48500.0,
+   "mtow_kg": 93500.0,
+   "seats_low": 170,
+   "seats_high": 210,
+   "range_km": 4400.0,
+   "engine": "CFM56-5B1",
+   "cruise_alt_m": 10410.0,
+   "cruise_mach": 0.78,
+   "cruise_tas_kmh": 835.9,
+   "cruise_source": "WRAP",
+   "drag_polar_synonym": false,
+   "mass_grid_kg": [
+    57000.0,
+    64300.0,
+    71600.0,
+    78900.0,
+    86200.0,
+    93500.0
+   ],
+   "marginal_rate_per_h": [
+    0.02295,
+    0.025731,
+    0.028414,
+    0.030979,
+    0.033405,
+    0.03567
+   ],
+   "average_rate_per_h": [
+    0.046176,
+    0.043698,
+    0.042004,
+    0.040866,
+    0.040133,
+    0.039697
+   ],
+   "lift_to_drag": [
+    15.3,
+    16.13,
+    16.72,
+    17.12,
+    17.35,
+    17.45
+   ],
+   "tsfc_mg_per_Ns": [
+    20.02,
+    19.96,
+    19.89,
+    19.82,
+    19.73,
+    19.62
+   ],
+   "t0_h": 0.2082,
+   "v_eff_kmh": 835.7,
+   "time_source": "WRAP profiles"
+  },
+  "a332": {
+   "code": "A332",
+   "name": "Airbus A330-200",
+   "body": "wide",
+   "oew_kg": 120200.0,
+   "mtow_kg": 230000.0,
+   "seats_low": 220,
+   "seats_high": 260,
+   "range_km": 12500.0,
+   "engine": "Trent 772",
+   "cruise_alt_m": 11670.0,
+   "cruise_mach": 0.81,
+   "cruise_tas_kmh": 860.4,
+   "cruise_source": "WRAP",
+   "drag_polar_synonym": false,
+   "mass_grid_kg": [
+    131200.0,
+    150960.0,
+    170720.0,
+    190480.0,
+    210240.0,
+    230000.0
+   ],
+   "marginal_rate_per_h": [
+    0.016543,
+    0.019441,
+    0.022476,
+    0.025647,
+    0.028943,
+    0.032341
+   ],
+   "average_rate_per_h": [
+    0.032491,
+    0.030592,
+    0.029476,
+    0.028913,
+    0.02876,
+    0.028921
+   ],
+   "lift_to_drag": [
+    13.62,
+    14.66,
+    15.45,
+    16.01,
+    16.37,
+    16.58
+   ],
+   "tsfc_mg_per_Ns": [
+    12.54,
+    12.71,
+    12.9,
+    13.11,
+    13.34,
+    13.58
+   ],
+   "t0_h": 0.2354,
+   "v_eff_kmh": 860.4,
+   "time_source": "WRAP profiles"
+  },
+  "a333": {
+   "code": "A333",
+   "name": "Airbus A330-300",
+   "body": "wide",
+   "oew_kg": 122780.0,
+   "mtow_kg": 242000.0,
+   "seats_low": 250,
+   "seats_high": 290,
+   "range_km": 10500.0,
+   "engine": "Trent 772",
+   "cruise_alt_m": 11490.0,
+   "cruise_mach": 0.81,
+   "cruise_tas_kmh": 860.4,
+   "cruise_source": "WRAP",
+   "drag_polar_synonym": false,
+   "mass_grid_kg": [
+    135280.0,
+    156624.0,
+    177968.0,
+    199312.0,
+    220656.0,
+    242000.0
+   ],
+   "marginal_rate_per_h": [
+    0.015691,
+    0.018507,
+    0.021445,
+    0.024502,
+    0.027673,
+    0.030938
+   ],
+   "average_rate_per_h": [
+    0.031683,
+    0.029694,
+    0.028528,
+    0.027932,
+    0.027753,
+    0.027889
+   ],
+   "lift_to_drag": [
+    13.64,
+    14.72,
+    15.52,
+    16.08,
+    16.43,
+    16.61
+   ],
+   "tsfc_mg_per_Ns": [
+    12.24,
+    12.38,
+    12.54,
+    12.72,
+    12.91,
+    13.12
+   ],
+   "t0_h": 0.24,
+   "v_eff_kmh": 860.4,
+   "time_source": "WRAP profiles"
+  },
+  "a343": {
+   "code": "A343",
+   "name": "Airbus A340-300",
+   "body": "wide",
+   "oew_kg": 130000.0,
+   "mtow_kg": 276000.0,
+   "seats_low": 250,
+   "seats_high": 290,
+   "range_km": 13300.0,
+   "engine": "CFM56-5C3",
+   "cruise_alt_m": 10860.0,
+   "cruise_mach": 0.81,
+   "cruise_tas_kmh": 862.2,
+   "cruise_source": "WRAP",
+   "drag_polar_synonym": false,
+   "mass_grid_kg": [
+    142500.0,
+    169200.0,
+    195900.0,
+    222600.0,
+    249300.0,
+    276000.0
+   ],
+   "marginal_rate_per_h": [
+    0.018506,
+    0.021811,
+    0.024962,
+    0.027893,
+    0.030516,
+    0.032732
+   ],
+   "average_rate_per_h": [
+    0.042955,
+    0.039359,
+    0.037184,
+    0.035897,
+    0.035183,
+    0.034843
+   ],
+   "lift_to_drag": [
+    14.94,
+    16.29,
+    17.22,
+    17.79,
+    18.07,
+    18.13
+   ],
+   "tsfc_mg_per_Ns": [
+    18.18,
+    18.17,
+    18.14,
+    18.09,
+    18.01,
+    17.9
+   ],
+   "t0_h": 0.253,
+   "v_eff_kmh": 862.3,
+   "time_source": "WRAP profiles"
+  },
+  "a359": {
+   "code": "A359",
+   "name": "Airbus A350-900",
+   "body": "wide",
+   "oew_kg": 142400.0,
+   "mtow_kg": 280000.0,
+   "seats_low": 300,
+   "seats_high": 350,
+   "range_km": 15000.0,
+   "engine": "Trent XWB-84",
+   "cruise_alt_m": 11580.0,
+   "cruise_mach": 0.85,
+   "cruise_tas_kmh": 902.9,
+   "cruise_source": "WRAP",
+   "drag_polar_synonym": false,
+   "mass_grid_kg": [
+    157400.0,
+    181920.0,
+    206440.0,
+    230960.0,
+    255480.0,
+    280000.0
+   ],
+   "marginal_rate_per_h": [
+    0.014372,
+    0.016528,
+    0.018624,
+    0.020638,
+    0.022546,
+    0.024316
+   ],
+   "average_rate_per_h": [
+    0.04029,
+    0.036943,
+    0.034643,
+    0.03305,
+    0.031951,
+    0.031206
+   ],
+   "lift_to_drag": [
+    12.47,
+    13.6,
+    14.49,
+    15.17,
+    15.66,
+    15.98
+   ],
+   "tsfc_mg_per_Ns": [
+    14.24,
+    14.23,
+    14.22,
+    14.2,
+    14.17,
+    14.13
+   ],
+   "t0_h": 0.2354,
+   "v_eff_kmh": 902.9,
+   "time_source": "class median (no WRAP model)"
+  },
+  "a388": {
+   "code": "A388",
+   "name": "Airbus A380-800",
+   "body": "wide",
+   "oew_kg": 277000.0,
+   "mtow_kg": 560000.0,
+   "seats_low": 410,
+   "seats_high": 620,
+   "range_km": 14800.0,
+   "engine": "GP7270",
+   "cruise_alt_m": 11730.0,
+   "cruise_mach": 0.84,
+   "cruise_tas_kmh": 892.3,
+   "cruise_source": "WRAP",
+   "drag_polar_synonym": false,
+   "mass_grid_kg": [
+    297500.0,
+    350000.0,
+    402500.0,
+    455000.0,
+    507500.0,
+    560000.0
+   ],
+   "marginal_rate_per_h": [
+    0.018604,
+    0.021817,
+    0.024903,
+    0.027802,
+    0.030438,
+    0.03272
+   ],
+   "average_rate_per_h": [
+    0.034043,
+    0.031969,
+    0.030848,
+    0.030331,
+    0.030209,
+    0.03034
+   ],
+   "lift_to_drag": [
+    15.75,
+    16.77,
+    17.37,
+    17.64,
+    17.66,
+    17.5
+   ],
+   "tsfc_mg_per_Ns": [
+    15.19,
+    15.19,
+    15.18,
+    15.16,
+    15.11,
+    15.04
+   ],
+   "t0_h": 0.2685,
+   "v_eff_kmh": 892.3,
+   "time_source": "WRAP profiles"
+  },
+  "b37m": {
+   "code": "B37M",
+   "name": "Boeing 737 MAX 7",
+   "body": "narrow",
+   "oew_kg": 45000.0,
+   "mtow_kg": 80000.0,
+   "seats_low": 138,
+   "seats_high": 153,
+   "range_km": 7100.0,
+   "engine": "LEAP-1B",
+   "cruise_alt_m": 11740.0,
+   "cruise_mach": 0.78,
+   "cruise_tas_kmh": 828.6,
+   "cruise_source": "WRAP",
+   "drag_polar_synonym": true,
+   "mass_grid_kg": [
+    51900.0,
+    57520.0,
+    63140.0,
+    68760.0,
+    74380.0,
+    80000.0
+   ],
+   "marginal_rate_per_h": [
+    0.021324,
+    0.023578,
+    0.025767,
+    0.027874,
+    0.029876,
+    0.031748
+   ],
+   "average_rate_per_h": [
+    0.033014,
+    0.031983,
+    0.031333,
+    0.030964,
+    0.030807,
+    0.030809
+   ],
+   "lift_to_drag": [
+    16.13,
+    16.65,
+    16.99,
+    17.18,
+    17.25,
+    17.22
+   ],
+   "tsfc_mg_per_Ns": [
+    15.09,
+    15.08,
+    15.08,
+    15.07,
+    15.05,
+    15.03
+   ],
+   "t0_h": 0.2079,
+   "v_eff_kmh": 828.6,
+   "time_source": "class median (no WRAP model)"
+  },
+  "b38m": {
+   "code": "B38M",
+   "name": "Boeing 737 MAX 8",
+   "body": "narrow",
+   "oew_kg": 45000.0,
+   "mtow_kg": 82000.0,
+   "seats_low": 162,
+   "seats_high": 178,
+   "range_km": 6600.0,
+   "engine": "LEAP-1B",
+   "cruise_alt_m": 11740.0,
+   "cruise_mach": 0.78,
+   "cruise_tas_kmh": 828.6,
+   "cruise_source": "WRAP",
+   "drag_polar_synonym": false,
+   "mass_grid_kg": [
+    53100.0,
+    58880.0,
+    64660.0,
+    70440.0,
+    76220.0,
+    82000.0
+   ],
+   "marginal_rate_per_h": [
+    0.02181,
+    0.024114,
+    0.026346,
+    0.028485,
+    0.030505,
+    0.032378
+   ],
+   "average_rate_per_h": [
+    0.032756,
+    0.031795,
+    0.031209,
+    0.030898,
+    0.030792,
+    0.030839
+   ],
+   "lift_to_drag": [
+    16.26,
+    16.75,
+    17.06,
+    17.22,
+    17.25,
+    17.19
+   ],
+   "tsfc_mg_per_Ns": [
+    15.09,
+    15.08,
+    15.08,
+    15.07,
+    15.05,
+    15.01
+   ],
+   "t0_h": 0.2079,
+   "v_eff_kmh": 828.6,
+   "time_source": "class median (no WRAP model)"
+  },
+  "b39m": {
+   "code": "B39M",
+   "name": "Boeing 737 MAX 9",
+   "body": "narrow",
+   "oew_kg": 45000.0,
+   "mtow_kg": 88000.0,
+   "seats_low": 178,
+   "seats_high": 193,
+   "range_km": 6600.0,
+   "engine": "LEAP-1B",
+   "cruise_alt_m": 11740.0,
+   "cruise_mach": 0.78,
+   "cruise_tas_kmh": 828.6,
+   "cruise_source": "WRAP",
+   "drag_polar_synonym": true,
+   "mass_grid_kg": [
+    53900.0,
+    60720.0,
+    67540.0,
+    74360.0,
+    81180.0,
+    88000.0
+   ],
+   "marginal_rate_per_h": [
+    0.022132,
+    0.024833,
+    0.027425,
+    0.029869,
+    0.032122,
+    0.03413
+   ],
+   "average_rate_per_h": [
+    0.032596,
+    0.031573,
+    0.031024,
+    0.030808,
+    0.030825,
+    0.031005
+   ],
+   "lift_to_drag": [
+    16.34,
+    16.87,
+    17.15,
+    17.25,
+    17.2,
+    17.04
+   ],
+   "tsfc_mg_per_Ns": [
+    15.09,
+    15.08,
+    15.07,
+    15.05,
+    15.02,
+    14.97
+   ],
+   "t0_h": 0.2079,
+   "v_eff_kmh": 828.6,
+   "time_source": "class median (no WRAP model)"
+  },
+  "b3xm": {
+   "code": "B3XM",
+   "name": "Boeing 737 MAX 10",
+   "body": "narrow",
+   "oew_kg": 45000.0,
+   "mtow_kg": 90000.0,
+   "seats_low": 188,
+   "seats_high": 204,
+   "range_km": 6100.0,
+   "engine": "LEAP-1B",
+   "cruise_alt_m": 11740.0,
+   "cruise_mach": 0.78,
+   "cruise_tas_kmh": 828.6,
+   "cruise_source": "WRAP",
+   "drag_polar_synonym": true,
+   "mass_grid_kg": [
+    54400.0,
+    61520.0,
+    68640.0,
+    75760.0,
+    82880.0,
+    90000.0
+   ],
+   "marginal_rate_per_h": [
+    0.022333,
+    0.025144,
+    0.02783,
+    0.030349,
+    0.032648,
+    0.034664
+   ],
+   "average_rate_per_h": [
+    0.0325,
+    0.031487,
+    0.03097,
+    0.030795,
+    0.030857,
+    0.03108
+   ],
+   "lift_to_drag": [
+    16.39,
+    16.91,
+    17.18,
+    17.25,
+    17.17,
+    16.98
+   ],
+   "tsfc_mg_per_Ns": [
+    15.09,
+    15.08,
+    15.07,
+    15.05,
+    15.01,
+    14.95
+   ],
+   "t0_h": 0.2079,
+   "v_eff_kmh": 828.6,
+   "time_source": "class median (no WRAP model)"
+  },
+  "b734": {
+   "code": "B734",
+   "name": "Boeing 737-400",
+   "body": "narrow",
+   "oew_kg": 33700.0,
+   "mtow_kg": 68000.0,
+   "seats_low": 145,
+   "seats_high": 160,
+   "range_km": 3900.0,
+   "engine": "CFM56-3B-2",
+   "cruise_alt_m": 11740.0,
+   "cruise_mach": 0.78,
+   "cruise_tas_kmh": 828.6,
+   "cruise_source": "WRAP",
+   "drag_polar_synonym": false,
+   "mass_grid_kg": [
+    40950.0,
+    46360.0,
+    51770.0,
+    57180.0,
+    62590.0,
+    68000.0
+   ],
+   "marginal_rate_per_h": [
+    0.032873,
+    0.037247,
+    0.041467,
+    0.045483,
+    0.049235,
+    0.052646
+   ],
+   "average_rate_per_h": [
+    0.044658,
+    0.043539,
+    0.043104,
+    0.043141,
+    0.043507,
+    0.044101
+   ],
+   "lift_to_drag": [
+    16.26,
+    16.68,
+    16.84,
+    16.82,
+    16.66,
+    16.39
+   ],
+   "tsfc_mg_per_Ns": [
+    20.56,
+    20.57,
+    20.57,
+    20.56,
+    20.53,
+    20.48
+   ],
+   "t0_h": 0.2079,
+   "v_eff_kmh": 828.6,
+   "time_source": "class median (no WRAP model)"
+  },
+  "b737": {
+   "code": "B737",
+   "name": "Boeing 737-700",
+   "body": "narrow",
+   "oew_kg": 37600.0,
+   "mtow_kg": 70000.0,
+   "seats_low": 130,
+   "seats_high": 149,
+   "range_km": 4600.0,
+   "engine": "CFM56-7B26",
+   "cruise_alt_m": 11740.0,
+   "cruise_mach": 0.78,
+   "cruise_tas_kmh": 828.6,
+   "cruise_source": "WRAP",
+   "drag_polar_synonym": false,
+   "mass_grid_kg": [
+    44100.0,
+    49280.0,
+    54460.0,
+    59640.0,
+    64820.0,
+    70000.0
+   ],
+   "marginal_rate_per_h": [
+    0.025641,
+    0.029216,
+    0.032911,
+    0.036708,
+    0.040575,
+    0.044467
+   ],
+   "average_rate_per_h": [
+    0.043327,
+    0.041654,
+    0.040646,
+    0.040139,
+    0.040019,
+    0.040204
+   ],
+   "lift_to_drag": [
+    13.94,
+    14.69,
+    15.27,
+    15.69,
+    15.98,
+    16.16
+   ],
+   "tsfc_mg_per_Ns": [
+    17.1,
+    17.33,
+    17.58,
+    17.84,
+    18.12,
+    18.41
+   ],
+   "t0_h": 0.2094,
+   "v_eff_kmh": 828.6,
+   "time_source": "WRAP profiles"
+  },
+  "b738": {
+   "code": "B738",
+   "name": "Boeing 737-800",
+   "body": "narrow",
+   "oew_kg": 41400.0,
+   "mtow_kg": 79000.0,
+   "seats_low": 162,
+   "seats_high": 189,
+   "range_km": 3700.0,
+   "engine": "CFM56-7B26",
+   "cruise_alt_m": 11230.0,
+   "cruise_mach": 0.78,
+   "cruise_tas_kmh": 828.6,
+   "cruise_source": "WRAP",
+   "drag_polar_synonym": false,
+   "mass_grid_kg": [
+    49500.0,
+    55400.0,
+    61300.0,
+    67200.0,
+    73100.0,
+    79000.0
+   ],
+   "marginal_rate_per_h": [
+    0.025023,
+    0.028164,
+    0.031287,
+    0.034369,
+    0.037379,
+    0.04028
+   ],
+   "average_rate_per_h": [
+    0.042448,
+    0.04076,
+    0.039698,
+    0.039095,
+    0.038836,
+    0.038836
+   ],
+   "lift_to_drag": [
+    15.89,
+    16.61,
+    17.12,
+    17.46,
+    17.64,
+    17.7
+   ],
+   "tsfc_mg_per_Ns": [
+    19.11,
+    19.18,
+    19.25,
+    19.33,
+    19.4,
+    19.47
+   ],
+   "t0_h": 0.1993,
+   "v_eff_kmh": 828.6,
+   "time_source": "WRAP profiles"
+  },
+  "b739": {
+   "code": "B739",
+   "name": "Boeing 737-900",
+   "body": "narrow",
+   "oew_kg": 44600.0,
+   "mtow_kg": 85100.0,
+   "seats_low": 170,
+   "seats_high": 190,
+   "range_km": 5100.0,
+   "engine": "CFM56-7B27E",
+   "cruise_alt_m": 10520.0,
+   "cruise_mach": 0.78,
+   "cruise_tas_kmh": 834.5,
+   "cruise_source": "WRAP",
+   "drag_polar_synonym": false,
+   "mass_grid_kg": [
+    53100.0,
+    59500.0,
+    65900.0,
+    72300.0,
+    78700.0,
+    85100.0
+   ],
+   "marginal_rate_per_h": [
+    0.022101,
+    0.024811,
+    0.027504,
+    0.030166,
+    0.032783,
+    0.035339
+   ],
+   "average_rate_per_h": [
+    0.042549,
+    0.040495,
+    0.039103,
+    0.038194,
+    0.037648,
+    0.037379
+   ],
+   "lift_to_drag": [
+    15.01,
+    15.8,
+    16.39,
+    16.8,
+    17.07,
+    17.21
+   ],
+   "tsfc_mg_per_Ns": [
+    18.09,
+    18.12,
+    18.15,
+    18.18,
+    18.2,
+    18.22
+   ],
+   "t0_h": 0.2127,
+   "v_eff_kmh": 834.6,
+   "time_source": "WRAP profiles"
+  },
+  "b744": {
+   "code": "B744",
+   "name": "Boeing 747-400",
+   "body": "wide",
+   "oew_kg": 182400.0,
+   "mtow_kg": 396800.0,
+   "seats_low": 520,
+   "seats_high": 570,
+   "range_km": 13400.0,
+   "engine": "CF6-80C2B1F",
+   "cruise_alt_m": 10810.0,
+   "cruise_mach": 0.84,
+   "cruise_tas_kmh": 894.8,
+   "cruise_source": "WRAP",
+   "drag_polar_synonym": false,
+   "mass_grid_kg": [
+    208400.0,
+    246080.0,
+    283760.0,
+    321440.0,
+    359120.0,
+    396800.0
+   ],
+   "marginal_rate_per_h": [
+    0.021225,
+    0.024909,
+    0.028448,
+    0.031779,
+    0.034825,
+    0.037492
+   ],
+   "average_rate_per_h": [
+    0.050683,
+    0.046456,
+    0.043832,
+    0.042226,
+    0.041293,
+    0.040809
+   ],
+   "lift_to_drag": [
+    12.7,
+    13.85,
+    14.66,
+    15.19,
+    15.48,
+    15.58
+   ],
+   "tsfc_mg_per_Ns": [
+    18.23,
+    18.22,
+    18.2,
+    18.17,
+    18.11,
+    18.01
+   ],
+   "t0_h": 0.2217,
+   "v_eff_kmh": 894.7,
+   "time_source": "WRAP profiles"
+  },
+  "b748": {
+   "code": "B748",
+   "name": "Boeing 747-8",
+   "body": "wide",
+   "oew_kg": 220100.0,
+   "mtow_kg": 447700.0,
+   "seats_low": 460,
+   "seats_high": 480,
+   "range_km": 14800.0,
+   "engine": "GEnx-2B67",
+   "cruise_alt_m": 10810.0,
+   "cruise_mach": 0.84,
+   "cruise_tas_kmh": 894.8,
+   "cruise_source": "WRAP",
+   "drag_polar_synonym": false,
+   "mass_grid_kg": [
+    243100.0,
+    284020.0,
+    324940.0,
+    365860.0,
+    406780.0,
+    447700.0
+   ],
+   "marginal_rate_per_h": [
+    0.019406,
+    0.022582,
+    0.025649,
+    0.028559,
+    0.031255,
+    0.033666
+   ],
+   "average_rate_per_h": [
+    0.040755,
+    0.037909,
+    0.036173,
+    0.035161,
+    0.034634,
+    0.034438
+   ],
+   "lift_to_drag": [
+    13.56,
+    14.57,
+    15.26,
+    15.68,
+    15.88,
+    15.91
+   ],
+   "tsfc_mg_per_Ns": [
+    15.65,
+    15.65,
+    15.64,
+    15.62,
+    15.58,
+    15.52
+   ],
+   "t0_h": 0.2354,
+   "v_eff_kmh": 894.8,
+   "time_source": "class median (no WRAP model)"
+  },
+  "b752": {
+   "code": "B752",
+   "name": "Boeing 757-200",
+   "body": "narrow",
+   "oew_kg": 58400.0,
+   "mtow_kg": 115600.0,
+   "seats_low": 200,
+   "seats_high": 225,
+   "range_km": 7200.0,
+   "engine": "RB211-535E4",
+   "cruise_alt_m": 11170.0,
+   "cruise_mach": 0.79,
+   "cruise_tas_kmh": 839.2,
+   "cruise_source": "WRAP",
+   "drag_polar_synonym": false,
+   "mass_grid_kg": [
+    68400.0,
+    77840.0,
+    87280.0,
+    96720.0,
+    106160.0,
+    115600.0
+   ],
+   "marginal_rate_per_h": [
+    0.026288,
+    0.029864,
+    0.033352,
+    0.036719,
+    0.039927,
+    0.04293
+   ],
+   "average_rate_per_h": [
+    0.051624,
+    0.048769,
+    0.046914,
+    0.045756,
+    0.045096,
+    0.044798
+   ],
+   "lift_to_drag": [
+    13.58,
+    14.37,
+    14.94,
+    15.31,
+    15.51,
+    15.59
+   ],
+   "tsfc_mg_per_Ns": [
+    19.85,
+    19.85,
+    19.85,
+    19.84,
+    19.81,
+    19.78
+   ],
+   "t0_h": 0.2064,
+   "v_eff_kmh": 839.2,
+   "time_source": "WRAP profiles"
+  },
+  "b763": {
+   "code": "B763",
+   "name": "Boeing 767-300",
+   "body": "wide",
+   "oew_kg": 90000.0,
+   "mtow_kg": 158700.0,
+   "seats_low": 210,
+   "seats_high": 290,
+   "range_km": 11400.0,
+   "engine": "CF6-80C2B2",
+   "cruise_alt_m": 10810.0,
+   "cruise_mach": 0.8,
+   "cruise_tas_kmh": 852.2,
+   "cruise_source": "WRAP",
+   "drag_polar_synonym": true,
+   "mass_grid_kg": [
+    100500.0,
+    112140.0,
+    123780.0,
+    135420.0,
+    147060.0,
+    158700.0
+   ],
+   "marginal_rate_per_h": [
+    0.020101,
+    0.02232,
+    0.024482,
+    0.02657,
+    0.028568,
+    0.030455
+   ],
+   "average_rate_per_h": [
+    0.049279,
+    0.046366,
+    0.044207,
+    0.042602,
+    0.041413,
+    0.04054
+   ],
+   "lift_to_drag": [
+    12.6,
+    13.38,
+    14.03,
+    14.54,
+    14.93,
+    15.22
+   ],
+   "tsfc_mg_per_Ns": [
+    17.59,
+    17.58,
+    17.56,
+    17.54,
+    17.52,
+    17.48
+   ],
+   "t0_h": 0.2084,
+   "v_eff_kmh": 852.1,
+   "time_source": "WRAP profiles"
+  },
+  "b772": {
+   "code": "B772",
+   "name": "Boeing 777-200/200ER",
+   "body": "wide",
+   "oew_kg": 138000.0,
+   "mtow_kg": 297000.0,
+   "seats_low": 300,
+   "seats_high": 320,
+   "range_km": 9600.0,
+   "engine": "PW4090",
+   "cruise_alt_m": 10350.0,
+   "cruise_mach": 0.84,
+   "cruise_tas_kmh": 900.9,
+   "cruise_source": "WRAP",
+   "drag_polar_synonym": false,
+   "mass_grid_kg": [
+    153000.0,
+    181800.0,
+    210600.0,
+    239400.0,
+    268200.0,
+    297000.0
+   ],
+   "marginal_rate_per_h": [
+    0.017061,
+    0.020131,
+    0.023099,
+    0.025928,
+    0.028573,
+    0.030981
+   ],
+   "average_rate_per_h": [
+    0.063593,
+    0.056466,
+    0.051701,
+    0.048432,
+    0.04616,
+    0.044573
+   ],
+   "lift_to_drag": [
+    10.21,
+    11.49,
+    12.53,
+    13.34,
+    13.96,
+    14.39
+   ],
+   "tsfc_mg_per_Ns": [
+    18.39,
+    18.37,
+    18.34,
+    18.3,
+    18.25,
+    18.17
+   ],
+   "t0_h": 0.2354,
+   "v_eff_kmh": 900.9,
+   "time_source": "class median (no WRAP model)"
+  },
+  "b773": {
+   "code": "B773",
+   "name": "Boeing 777-300",
+   "body": "wide",
+   "oew_kg": 160500.0,
+   "mtow_kg": 299300.0,
+   "seats_low": 360,
+   "seats_high": 400,
+   "range_km": 11000.0,
+   "engine": "Trent 892",
+   "cruise_alt_m": 10350.0,
+   "cruise_mach": 0.84,
+   "cruise_tas_kmh": 900.9,
+   "cruise_source": "WRAP",
+   "drag_polar_synonym": true,
+   "mass_grid_kg": [
+    178500.0,
+    202660.0,
+    226820.0,
+    250980.0,
+    275140.0,
+    299300.0
+   ],
+   "marginal_rate_per_h": [
+    0.017942,
+    0.02024,
+    0.022468,
+    0.024609,
+    0.026639,
+    0.028533
+   ],
+   "average_rate_per_h": [
+    0.055643,
+    0.051286,
+    0.048098,
+    0.045735,
+    0.04397,
+    0.042648
+   ],
+   "lift_to_drag": [
+    11.52,
+    12.49,
+    13.3,
+    13.97,
+    14.49,
+    14.9
+   ],
+   "tsfc_mg_per_Ns": [
+    18.16,
+    18.15,
+    18.12,
+    18.09,
+    18.05,
+    18.0
+   ],
+   "t0_h": 0.2354,
+   "v_eff_kmh": 900.9,
+   "time_source": "class median (no WRAP model)"
+  },
+  "b77w": {
+   "code": "B77W",
+   "name": "Boeing 777-300ER",
+   "body": "wide",
+   "oew_kg": 167800.0,
+   "mtow_kg": 351500.0,
+   "seats_low": 365,
+   "seats_high": 451,
+   "range_km": 14700.0,
+   "engine": "GE90-115B",
+   "cruise_alt_m": 10350.0,
+   "cruise_mach": 0.84,
+   "cruise_tas_kmh": 900.9,
+   "cruise_source": "WRAP",
+   "drag_polar_synonym": false,
+   "mass_grid_kg": [
+    186050.0,
+    219140.0,
+    252230.0,
+    285320.0,
+    318410.0,
+    351500.0
+   ],
+   "marginal_rate_per_h": [
+    0.01754,
+    0.020583,
+    0.023553,
+    0.026417,
+    0.029138,
+    0.031668
+   ],
+   "average_rate_per_h": [
+    0.051781,
+    0.046841,
+    0.043592,
+    0.041436,
+    0.040018,
+    0.039114
+   ],
+   "lift_to_drag": [
+    11.68,
+    12.91,
+    13.87,
+    14.57,
+    15.07,
+    15.37
+   ],
+   "tsfc_mg_per_Ns": [
+    17.14,
+    17.13,
+    17.12,
+    17.11,
+    17.08,
+    17.03
+   ],
+   "t0_h": 0.2217,
+   "v_eff_kmh": 900.8,
+   "time_source": "WRAP profiles"
+  },
+  "b788": {
+   "code": "B788",
+   "name": "Boeing 787-8",
+   "body": "wide",
+   "oew_kg": 119000.0,
+   "mtow_kg": 228000.0,
+   "seats_low": 220,
+   "seats_high": 250,
+   "range_km": 14800.0,
+   "engine": "Trent 1000-E2",
+   "cruise_alt_m": 12010.0,
+   "cruise_mach": 0.85,
+   "cruise_tas_kmh": 902.9,
+   "cruise_source": "WRAP",
+   "drag_polar_synonym": false,
+   "mass_grid_kg": [
+    130000.0,
+    149600.0,
+    169200.0,
+    188800.0,
+    208400.0,
+    228000.0
+   ],
+   "marginal_rate_per_h": [
+    0.013685,
+    0.015687,
+    0.017631,
+    0.019494,
+    0.021251,
+    0.022868
+   ],
+   "average_rate_per_h": [
+    0.030506,
+    0.028433,
+    0.02707,
+    0.026188,
+    0.025642,
+    0.025335
+   ],
+   "lift_to_drag": [
+    15.81,
+    16.96,
+    17.8,
+    18.38,
+    18.73,
+    18.91
+   ],
+   "tsfc_mg_per_Ns": [
+    13.66,
+    13.66,
+    13.65,
+    13.63,
+    13.61,
+    13.57
+   ],
+   "t0_h": 0.2436,
+   "v_eff_kmh": 902.9,
+   "time_source": "WRAP profiles"
+  },
+  "b789": {
+   "code": "B789",
+   "name": "Boeing 787-9",
+   "body": "wide",
+   "oew_kg": 128000.0,
+   "mtow_kg": 254000.0,
+   "seats_low": 260,
+   "seats_high": 290,
+   "range_km": 14000.0,
+   "engine": "Trent 1000-K2",
+   "cruise_alt_m": 11580.0,
+   "cruise_mach": 0.85,
+   "cruise_tas_kmh": 902.9,
+   "cruise_source": "WRAP",
+   "drag_polar_synonym": false,
+   "mass_grid_kg": [
+    141000.0,
+    163600.0,
+    186200.0,
+    208800.0,
+    231400.0,
+    254000.0
+   ],
+   "marginal_rate_per_h": [
+    0.015105,
+    0.017459,
+    0.019754,
+    0.021966,
+    0.024065,
+    0.026019
+   ],
+   "average_rate_per_h": [
+    0.039694,
+    0.036461,
+    0.034294,
+    0.032841,
+    0.031883,
+    0.031275
+   ],
+   "lift_to_drag": [
+    12.92,
+    14.06,
+    14.94,
+    15.59,
+    16.03,
+    16.3
+   ],
+   "tsfc_mg_per_Ns": [
+    14.53,
+    14.53,
+    14.52,
+    14.5,
+    14.48,
+    14.44
+   ],
+   "t0_h": 0.2352,
+   "v_eff_kmh": 902.9,
+   "time_source": "WRAP profiles"
+  },
+  "crj9": {
+   "code": "CRJ9",
+   "name": "BOMBARDIER CRJ9",
+   "body": "regional",
+   "oew_kg": 20412.0,
+   "mtow_kg": 37421.0,
+   "seats_low": 64,
+   "seats_high": 78,
+   "range_km": 3000.0,
+   "engine": "CF34-8C5",
+   "cruise_alt_m": 11050.0,
+   "cruise_mach": 0.77,
+   "cruise_tas_kmh": 817.9,
+   "cruise_source": "WRAP",
+   "drag_polar_synonym": true,
+   "mass_grid_kg": [
+    23612.0,
+    26373.8,
+    29135.6,
+    31897.4,
+    34659.2,
+    37421.0
+   ],
+   "marginal_rate_per_h": [
+    0.023087,
+    0.025807,
+    0.028498,
+    0.031146,
+    0.033738,
+    0.036258
+   ],
+   "average_rate_per_h": [
+    0.051729,
+    0.048873,
+    0.046814,
+    0.045343,
+    0.044316,
+    0.043629
+   ],
+   "lift_to_drag": [
+    15.12,
+    16.0,
+    16.71,
+    17.26,
+    17.66,
+    17.94
+   ],
+   "tsfc_mg_per_Ns": [
+    22.15,
+    22.15,
+    22.16,
+    22.17,
+    22.17,
+    22.16
+   ],
+   "t0_h": 0.2125,
+   "v_eff_kmh": 817.9,
+   "time_source": "class median (no WRAP model)"
+  },
+  "e145": {
+   "code": "E145",
+   "name": "Embraer ERJ145 (LR)",
+   "body": "regional",
+   "oew_kg": 12110.0,
+   "mtow_kg": 22000.0,
+   "seats_low": 50,
+   "seats_high": 50,
+   "range_km": 2200.0,
+   "engine": "AE3007A1",
+   "cruise_alt_m": 11050.0,
+   "cruise_mach": 0.77,
+   "cruise_tas_kmh": 817.9,
+   "cruise_source": "WRAP",
+   "drag_polar_synonym": true,
+   "mass_grid_kg": [
+    14610.0,
+    16088.0,
+    17566.0,
+    19044.0,
+    20522.0,
+    22000.0
+   ],
+   "marginal_rate_per_h": [
+    0.018674,
+    0.020529,
+    0.022364,
+    0.024174,
+    0.025951,
+    0.027689
+   ],
+   "average_rate_per_h": [
+    0.053735,
+    0.0506,
+    0.048147,
+    0.046216,
+    0.044693,
+    0.043493
+   ],
+   "lift_to_drag": [
+    13.78,
+    14.64,
+    15.38,
+    16.02,
+    16.56,
+    17.01
+   ],
+   "tsfc_mg_per_Ns": [
+    20.98,
+    20.98,
+    20.98,
+    20.97,
+    20.97,
+    20.95
+   ],
+   "t0_h": 0.2125,
+   "v_eff_kmh": 817.9,
+   "time_source": "class median (no WRAP model)"
+  },
+  "e170": {
+   "code": "E170",
+   "name": "Embraer E170",
+   "body": "regional",
+   "oew_kg": 21140.0,
+   "mtow_kg": 34200.0,
+   "seats_low": 60,
+   "seats_high": 72,
+   "range_km": 3900.0,
+   "engine": "CF34-8E5",
+   "cruise_alt_m": 11050.0,
+   "cruise_mach": 0.77,
+   "cruise_tas_kmh": 817.9,
+   "cruise_source": "WRAP",
+   "drag_polar_synonym": true,
+   "mass_grid_kg": [
+    24140.0,
+    26152.0,
+    28164.0,
+    30176.0,
+    32188.0,
+    34200.0
+   ],
+   "marginal_rate_per_h": [
+    0.025944,
+    0.027905,
+    0.029803,
+    0.031629,
+    0.033377,
+    0.03504
+   ],
+   "average_rate_per_h": [
+    0.064525,
+    0.061632,
+    0.059291,
+    0.057386,
+    0.055831,
+    0.05456
+   ],
+   "lift_to_drag": [
+    15.11,
+    15.76,
+    16.32,
+    16.79,
+    17.18,
+    17.5
+   ],
+   "tsfc_mg_per_Ns": [
+    27.61,
+    27.51,
+    27.41,
+    27.29,
+    27.17,
+    27.04
+   ],
+   "t0_h": 0.2125,
+   "v_eff_kmh": 817.9,
+   "time_source": "class median (no WRAP model)"
+  },
+  "e190": {
+   "code": "E190",
+   "name": "Embraer E190 (LR)",
+   "body": "regional",
+   "oew_kg": 27753.0,
+   "mtow_kg": 50300.0,
+   "seats_low": 88,
+   "seats_high": 100,
+   "range_km": 4400.0,
+   "engine": "CF34-10E5",
+   "cruise_alt_m": 11050.0,
+   "cruise_mach": 0.77,
+   "cruise_tas_kmh": 817.9,
+   "cruise_source": "WRAP",
+   "drag_polar_synonym": false,
+   "mass_grid_kg": [
+    32153.0,
+    35782.4,
+    39411.8,
+    43041.2,
+    46670.6,
+    50300.0
+   ],
+   "marginal_rate_per_h": [
+    0.023172,
+    0.025492,
+    0.027696,
+    0.029773,
+    0.031711,
+    0.033502
+   ],
+   "average_rate_per_h": [
+    0.052687,
+    0.049812,
+    0.047674,
+    0.046078,
+    0.044887,
+    0.044001
+   ],
+   "lift_to_drag": [
+    15.32,
+    16.1,
+    16.7,
+    17.15,
+    17.46,
+    17.66
+   ],
+   "tsfc_mg_per_Ns": [
+    22.86,
+    22.71,
+    22.56,
+    22.39,
+    22.2,
+    22.01
+   ],
+   "t0_h": 0.2125,
+   "v_eff_kmh": 817.9,
+   "time_source": "WRAP profiles"
+  },
+  "e195": {
+   "code": "E195",
+   "name": "Embraer E195 (LR)",
+   "body": "regional",
+   "oew_kg": 28583.0,
+   "mtow_kg": 50790.0,
+   "seats_low": 88,
+   "seats_high": 116,
+   "range_km": 4300.0,
+   "engine": "CF34-10E5",
+   "cruise_alt_m": 11050.0,
+   "cruise_mach": 0.77,
+   "cruise_tas_kmh": 817.9,
+   "cruise_source": "WRAP",
+   "drag_polar_synonym": false,
+   "mass_grid_kg": [
+    32983.0,
+    36544.4,
+    40105.8,
+    43667.2,
+    47228.6,
+    50790.0
+   ],
+   "marginal_rate_per_h": [
+    0.02261,
+    0.02489,
+    0.027104,
+    0.029242,
+    0.031295,
+    0.033251
+   ],
+   "average_rate_per_h": [
+    0.051419,
+    0.048723,
+    0.046705,
+    0.045194,
+    0.044069,
+    0.043243
+   ],
+   "lift_to_drag": [
+    13.73,
+    14.45,
+    15.03,
+    15.47,
+    15.81,
+    16.04
+   ],
+   "tsfc_mg_per_Ns": [
+    20.0,
+    19.94,
+    19.88,
+    19.81,
+    19.73,
+    19.65
+   ],
+   "t0_h": 0.2125,
+   "v_eff_kmh": 817.9,
+   "time_source": "class median (no WRAP model)"
+  },
+  "e75l": {
+   "code": "E75L",
+   "name": "Embraer E175 (LR)",
+   "body": "regional",
+   "oew_kg": 21890.0,
+   "mtow_kg": 38790.0,
+   "seats_low": 64,
+   "seats_high": 78,
+   "range_km": 3300.0,
+   "engine": "CF34-8E6",
+   "cruise_alt_m": 11050.0,
+   "cruise_mach": 0.77,
+   "cruise_tas_kmh": 817.9,
+   "cruise_source": "WRAP",
+   "drag_polar_synonym": false,
+   "mass_grid_kg": [
+    25090.0,
+    27830.0,
+    30570.0,
+    33310.0,
+    36050.0,
+    38790.0
+   ],
+   "marginal_rate_per_h": [
+    0.025198,
+    0.027666,
+    0.030021,
+    0.032246,
+    0.034329,
+    0.036255
+   ],
+   "average_rate_per_h": [
+    0.059114,
+    0.055897,
+    0.053473,
+    0.051636,
+    0.050243,
+    0.049188
+   ],
+   "lift_to_drag": [
+    15.43,
+    16.23,
+    16.87,
+    17.37,
+    17.73,
+    17.97
+   ],
+   "tsfc_mg_per_Ns": [
+    25.83,
+    25.7,
+    25.56,
+    25.4,
+    25.23,
+    25.04
+   ],
+   "t0_h": 0.2125,
+   "v_eff_kmh": 817.9,
+   "time_source": "class median (no WRAP model)"
+  }
+ }
+}

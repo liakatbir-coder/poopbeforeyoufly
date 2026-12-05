@@ -1,0 +1,32 @@
+{
+ "_meta": {
+  "generated": "2026-12-05",
+  "method": "max |ln(reference / Breguet)| per distance bin over OpenAP full-flight and Ryerson et al. 2015; applied as a symmetric log-uniform factor so the median stays at the physics value"
+ },
+ "bins": [
+  {
+   "min_km": 0,
+   "max_km": 1500,
+   "half_width_ln": 0.5746,
+   "n_ratios": 36,
+   "ratio_min": 0.766,
+   "ratio_max": 1.776
+  },
+  {
+   "min_km": 1500,
+   "max_km": 4000,
+   "half_width_ln": 0.2517,
+   "n_ratios": 32,
+   "ratio_min": 0.82,
+   "ratio_max": 1.286
+  },
+  {
+   "min_km": 4000,
+   "max_km": null,
+   "half_width_ln": 0.2614,
+   "n_ratios": 24,
+   "ratio_min": 0.77,
+   "ratio_max": 1.119
+  }
+ ]
+}
