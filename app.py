@@ -115,7 +115,7 @@ def domain(url: str) -> str:
 # ---------------------------------------------------------------------------
 # Header
 # ---------------------------------------------------------------------------
-st.title("Poop before you fly")
+st.title("Poop before you fly!")
 st.markdown(
     "**Whatever is in your bladder and bowel at the gate flies the whole way.** "
     ":gray[Go before you board and the plane carries less. Here is how much CO₂ that saves.]"
@@ -130,6 +130,23 @@ type_options = [UNKNOWN_TYPE] + sorted(types, key=lambda c: types[c].name)
 
 def type_label(code: str) -> str:
     return "Don't know" if code == UNKNOWN_TYPE else types[code].label
+
+
+EMPTY_FORM = dict(f_flight="", f_origin=None, f_destination=None, f_aircraft=UNKNOWN_TYPE,
+                  f_cabin="ECONOMY")
+
+
+def try_example() -> None:
+    """Fill the form with LH400 Frankfurt to New York, today."""
+    st.session_state.update(EMPTY_FORM, f_date=dt.date.today(), f_flight="LH400", f_origin="FRA",
+                            f_destination="JFK")
+
+
+def start_over() -> None:
+    """Empty the form and drop the result. Setting each value, rather than deleting the
+    keys, makes the browser show the reset form too."""
+    st.session_state.update(EMPTY_FORM, f_date=dt.date.today())
+    st.session_state.pop("query", None)
 
 
 def show_result(q: dict) -> None:
@@ -236,31 +253,35 @@ def show_result(q: dict) -> None:
     if tim.confirmed:
         st.caption("Flight data: [Google Travel Impact Model](https://travelimpactmodel.org), "
                    "CC BY-SA 4.0" + (f", model {tim.model_version}" if tim.model_version else "") + ".")
+    st.button("Try another flight?", type="tertiary", icon=":material/restart_alt:", on_click=start_over)
 
 
 # ---------------------------------------------------------------------------
 # Tab 1: your flight
 # ---------------------------------------------------------------------------
 with tab_flight:
-    with st.form("flight", border=False):
+    # Enter would press the form's first button, which is the LH400 link below.
+    with st.form("flight", border=False, enter_to_submit=False):
         c1, c2 = st.columns(2)
-        flight_text = c1.text_input("Flight number", placeholder="LH400",
+        flight_text = c1.text_input("Flight number", placeholder="e.g. LH400", key="f_flight",
                                     help="On a codeshare, use the number under 'operated by' "
                                          "on your boarding pass.")
-        date = c2.date_input("Date of departure", value=dt.date.today(), min_value=dt.date(2019, 1, 1),
+        example = c1.form_submit_button("Try LH400 today", type="tertiary", on_click=try_example)
+        date = c2.date_input("Date of departure", min_value=dt.date(2019, 1, 1), key="f_date",
                              max_value=dt.date.today() + dt.timedelta(days=330), format="YYYY-MM-DD")
         c3, c4 = st.columns(2)
         origin = c3.selectbox("From", list(airports), index=None, placeholder="Type a code or city",
-                              format_func=lambda c: airports[c].label)
+                              format_func=lambda c: airports[c].label, key="f_origin")
         destination = c4.selectbox("To", list(airports), index=None, placeholder="Type a code or city",
-                                   format_func=lambda c: airports[c].label)
+                                   format_func=lambda c: airports[c].label, key="f_destination")
         c5, c6 = st.columns(2)
-        aircraft = c5.selectbox("Aircraft (optional)", type_options, format_func=type_label)
-        cabin = c6.selectbox("Cabin", CABINS, format_func=CABIN_LABELS.get,
+        aircraft = c5.selectbox("Aircraft (optional)", type_options, format_func=type_label,
+                                key="f_aircraft")
+        cabin = c6.selectbox("Cabin", CABINS, format_func=CABIN_LABELS.get, key="f_cabin",
                              help="Only used for Google's CO₂ per seat.")
         submitted = st.form_submit_button("Work it out", type="primary")
 
-    if submitted:
+    if submitted or example:
         try:
             fn = parse_flight_number(flight_text)
             if not origin or not destination:
