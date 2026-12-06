@@ -360,3 +360,16 @@ def registry_rows() -> list[Entry]:
         tail = "".join(ch for ch in e.id[1:] if not ch.isdigit())
         return (head, int(num or 0), tail)
     return sorted(REGISTRY.values(), key=key)
+
+
+# How the app's "Assumptions & sources" tab groups the entries. Every entry is in
+# exactly one group.
+GROUPS: dict[str, tuple[str, ...]] = {
+    "Toilet & fuel": ("A1", "A1b", "A2", "A3", "A10", "A11", "A13"),
+    "What you leave": ("A9a", "A9b", "A9c", "A9d", "A9e", "A9f", "A9g", "A9h", "A9i", "A9j",
+                       "A12", "A21", "A21b", "A21c", "A22", "A23", "A24"),
+    "Flight": ("A5", "A6", "A7", "A8", "A14", "A15", "A15b", "A18", "A19a", "A19b", "A19c",
+               "A20"),
+    "Ranges & scenario": ("A4", "A16", "A17", "A25"),
+    "Comparisons": ("E1", "E2", "E3", "E4"),
+}

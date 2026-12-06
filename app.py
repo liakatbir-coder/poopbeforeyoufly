@@ -80,6 +80,38 @@ def result_box(headline: str, co2_g, fuel_g: float, mass_g: float, extra_lines: 
         st.markdown("  \n".join([phone_line(co2_g.median)] + extra_lines))
 
 
+_MD_ESCAPE = str.maketrans({c: "\\" + c for c in "\\`*_[]<>#|~$"})
+
+
+def md(text: str) -> str:
+    """Registry text shown as plain words, not Markdown."""
+    return text.translate(_MD_ESCAPE)
+
+
+def fmt_num(x) -> str:
+    if isinstance(x, (int, float)) and not isinstance(x, bool) and abs(x) >= 10_000:
+        return f"{x:,.0f}"
+    return f"{x:g}" if isinstance(x, float) else str(x)
+
+
+def fmt_value(e: C.Entry) -> str:
+    """One cell for value and unit; empty where the entry is a statement."""
+    v, unit = e.value, "" if e.unit in ("", "-") else e.unit
+    if v is None:
+        return ""
+    if isinstance(v, dict):
+        s = ", ".join(f"{k} {fmt_num(x)}" for k, x in v.items())
+    elif isinstance(v, (tuple, list)):
+        s = (", " if "(" in unit else " to ").join(fmt_num(x) for x in v)
+    else:
+        s = fmt_num(v)
+    return f"{s} {unit}".strip()
+
+
+def domain(url: str) -> str:
+    return url.split("//", 1)[-1].removeprefix("www.").split("/", 1)[0]
+
+
 # ---------------------------------------------------------------------------
 # Header
 # ---------------------------------------------------------------------------
@@ -100,55 +132,8 @@ def type_label(code: str) -> str:
     return "Don't know" if code == UNKNOWN_TYPE else types[code].label
 
 
-# ---------------------------------------------------------------------------
-# Tab 1: your flight
-# ---------------------------------------------------------------------------
-with tab_flight:
-    with st.form("flight", border=False):
-        c1, c2 = st.columns(2)
-        flight_text = c1.text_input("Flight number", placeholder="LH400",
-                                    help="On a codeshare, use the number under 'operated by' "
-                                         "on your boarding pass.")
-        date = c2.date_input("Date of departure", value=dt.date.today(), min_value=dt.date(2019, 1, 1),
-                             max_value=dt.date.today() + dt.timedelta(days=330), format="YYYY-MM-DD")
-        c3, c4 = st.columns(2)
-        origin = c3.selectbox("From", list(airports), index=None, placeholder="Type a code or city",
-                              format_func=lambda c: airports[c].label)
-        destination = c4.selectbox("To", list(airports), index=None, placeholder="Type a code or city",
-                                   format_func=lambda c: airports[c].label)
-        c5, c6 = st.columns(2)
-        aircraft = c5.selectbox("Aircraft (optional)", type_options, format_func=type_label)
-        cabin = c6.selectbox("Cabin", CABINS, format_func=CABIN_LABELS.get,
-                             help="Only used for Google's CO₂ per seat.")
-        submitted = st.form_submit_button("Work it out", type="primary")
-
-    if submitted:
-        try:
-            fn = parse_flight_number(flight_text)
-            if not origin or not destination:
-                raise FlightInputError("Pick both airports.")
-            if origin == destination:
-                raise FlightInputError("The two airports are the same.")
-        except FlightInputError as e:
-            st.error(str(e), icon=":material/error:")
-            st.session_state.pop("query", None)
-        else:
-            with st.spinner("Looking up your flight…"):
-                tim = cached_tim(fn.carrier, fn.number, origin, destination, date.isoformat(), cabin, tim_key())
-            if tim.confirmed and tim.distance_km:
-                distance = tim.distance_km
-            else:
-                distance = fallback_distance_km(get_airport(origin), get_airport(destination))
-            st.session_state.query = dict(
-                flight=str(fn), date=date, origin=origin, destination=destination,
-                aircraft=None if aircraft == UNKNOWN_TYPE else aircraft, cabin=cabin,
-                distance=float(distance), tim=tim)
-
-    q = st.session_state.get("query")
-    if q is None:
-        st.caption("Nothing you enter is stored.")
-        st.stop()
-
+def show_result(q: dict) -> None:
+    """Result, personalisation and flight scenario for the looked-up flight."""
     tim: TimResult = q["tim"]
     if tim.confirmed:
         st.badge("Flight confirmed by Google", icon=":material/check:", color="primary")
@@ -252,6 +237,57 @@ with tab_flight:
         st.caption("Flight data: [Google Travel Impact Model](https://travelimpactmodel.org), "
                    "CC BY-SA 4.0" + (f", model {tim.model_version}" if tim.model_version else "") + ".")
 
+
+# ---------------------------------------------------------------------------
+# Tab 1: your flight
+# ---------------------------------------------------------------------------
+with tab_flight:
+    with st.form("flight", border=False):
+        c1, c2 = st.columns(2)
+        flight_text = c1.text_input("Flight number", placeholder="LH400",
+                                    help="On a codeshare, use the number under 'operated by' "
+                                         "on your boarding pass.")
+        date = c2.date_input("Date of departure", value=dt.date.today(), min_value=dt.date(2019, 1, 1),
+                             max_value=dt.date.today() + dt.timedelta(days=330), format="YYYY-MM-DD")
+        c3, c4 = st.columns(2)
+        origin = c3.selectbox("From", list(airports), index=None, placeholder="Type a code or city",
+                              format_func=lambda c: airports[c].label)
+        destination = c4.selectbox("To", list(airports), index=None, placeholder="Type a code or city",
+                                   format_func=lambda c: airports[c].label)
+        c5, c6 = st.columns(2)
+        aircraft = c5.selectbox("Aircraft (optional)", type_options, format_func=type_label)
+        cabin = c6.selectbox("Cabin", CABINS, format_func=CABIN_LABELS.get,
+                             help="Only used for Google's CO₂ per seat.")
+        submitted = st.form_submit_button("Work it out", type="primary")
+
+    if submitted:
+        try:
+            fn = parse_flight_number(flight_text)
+            if not origin or not destination:
+                raise FlightInputError("Pick both airports.")
+            if origin == destination:
+                raise FlightInputError("The two airports are the same.")
+        except FlightInputError as e:
+            st.error(str(e), icon=":material/error:")
+            st.session_state.pop("query", None)
+        else:
+            with st.spinner("Looking up your flight…"):
+                tim = cached_tim(fn.carrier, fn.number, origin, destination, date.isoformat(), cabin, tim_key())
+            if tim.confirmed and tim.distance_km:
+                distance = tim.distance_km
+            else:
+                distance = fallback_distance_km(get_airport(origin), get_airport(destination))
+            st.session_state.query = dict(
+                flight=str(fn), date=date, origin=origin, destination=destination,
+                aircraft=None if aircraft == UNKNOWN_TYPE else aircraft, cabin=cabin,
+                distance=float(distance), tim=tim)
+
+    q = st.session_state.get("query")
+    if q is None:
+        st.caption("Nothing you enter is stored.")
+    else:
+        show_result(q)
+
 # ---------------------------------------------------------------------------
 # Tab 2: method
 # ---------------------------------------------------------------------------
@@ -298,15 +334,24 @@ with tab_method:
 # Tab 3: assumptions & sources
 # ---------------------------------------------------------------------------
 with tab_sources:
-    st.markdown("Every number the app uses and where it comes from.")
-    st.dataframe(
-        [{"ID": e.id, "Assumption or constant": e.title,
-          "Value": "" if e.value is None else str(e.value), "Unit": e.unit, "Basis": e.basis,
-          "Source": e.source + (f" {e.url}" if e.url else ""), "Note": e.note}
-         for e in C.registry_rows()],
-        hide_index=True,
-        column_config={"Source": st.column_config.TextColumn(width="large"),
-                       "Note": st.column_config.TextColumn(width="large")})
+    st.markdown("Every number the app uses and where it comes from. Select a row for its source.")
+    group = st.segmented_control("Group", list(C.GROUPS), default=next(iter(C.GROUPS)),
+                                 required=True, label_visibility="collapsed")
+    entries = [C.REGISTRY[i] for i in C.GROUPS[group]]
+    picked = st.dataframe(
+        [{"ID": e.id, "Assumption": e.title, "Value": fmt_value(e)} for e in entries],
+        hide_index=True, height="content", on_select="rerun", selection_mode="single-row",
+        key=f"registry_{group}",
+        column_config={"ID": st.column_config.TextColumn(width=52),
+                       "Value": st.column_config.TextColumn(width="medium")})
+    if picked.selection.rows:
+        e = entries[picked.selection.rows[0]]
+        with st.container(border=True):
+            st.markdown(f"**{e.id}** {md(e.title)}  \n"
+                        f"{md(fmt_value(e))} :gray-badge[{e.basis}]".strip())
+            st.markdown(md(e.source) + (f" [{domain(e.url)}]({e.url})" if e.url else ""))
+            if e.note:
+                st.caption(md(e.note))
     st.markdown(
         "**Data**  \n"
         "- Flights, distances and CO₂ per seat: "
