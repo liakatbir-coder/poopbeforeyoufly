@@ -317,11 +317,6 @@ PHONE_MODEL = _reg(Entry(
     "Best-selling in 2025, the latest full year, is a proxy for 'most common in use', which "
     "no public source counts by model. In Q2 2026 the iPhone 17 led sales.",
 ))
-PASSENGERS_PER_YEAR = _reg(Entry(
-    "E2", "Airline passengers worldwide per year (2025)", 5.0e9, "passengers", "published",
-    "IATA Annual Review 2026: 'nearly five billion travellers' in 2025",
-    "https://www.iata.org/en/publications/annual-review",
-))
 PHONE_CHARGE_WH = _reg(Entry(
     "E3", "Electricity from the socket for one full charge of an iPhone 16 (wired)", 19.4, "Wh",
     "derived",
@@ -371,5 +366,5 @@ GROUPS: dict[str, tuple[str, ...]] = {
     "Flight": ("A5", "A6", "A7", "A8", "A14", "A15", "A15b", "A18", "A19a", "A19b", "A19c",
                "A20"),
     "Ranges & scenario": ("A4", "A16", "A17", "A25"),
-    "Comparisons": ("E1", "E2", "E3", "E4"),
+    "Comparisons": ("E1", "E3", "E4"),
 }

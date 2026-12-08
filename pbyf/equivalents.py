@@ -1,7 +1,7 @@
 """
 equivalents.py
 --------------
-Everyday comparisons for a CO2 figure (E1-E4) and the average-vs-marginal context
+Everyday comparisons for a CO2 figure (E1, E3, E4) and the average-vs-marginal context
 against Google TIM's per-passenger figure.
 """
 
@@ -29,11 +29,6 @@ def fmt_phone_charges(co2_g: float) -> str:
         return "once"
     n = round_sig(n, 2)
     return f"{n:,.0f} times" if n >= 10 else f"{n:g} times"
-
-
-def world_tonnes_per_year(co2_g_per_journey: float) -> float:
-    """If each of the world's passenger journeys in a year saved this much (IATA 2025)."""
-    return co2_g_per_journey * C.PASSENGERS_PER_YEAR / 1e6
 
 
 def share_of_seat_pct(co2_g: float, tim_ttw_g_per_pax: float | None) -> float | None:

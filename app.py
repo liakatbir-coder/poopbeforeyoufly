@@ -214,9 +214,6 @@ def show_result(q: dict) -> None:
         if share is not None:
             extra.append(f":material/airline_seat_recline_extra: {share:.2f} % of the CO₂ Google "
                          f"assigns to your {CABIN_LABELS[q['cabin']].lower()} seat.")
-        extra.append(f":material/public: If all ~{C.PASSENGERS_PER_YEAR / 1e9:.0f} billion air "
-                     f"passengers a year did the same: "
-                     f"**{EQ.round_sig(EQ.world_tonnes_per_year(co2.median)):,.0f} t** of CO₂.")
         result_box(f"You saved about {g(co2.median)} of CO₂", co2, res.fuel_g.median,
                    res.mass_kg.median * 1000, extra)
 
